@@ -24,6 +24,30 @@
           "value": "由各因子自己的满性阈值来控制乘积理想的阈值。当各因子的阈值不全相等时，求和上界严格改进命题 2.1 的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The one-factor family gives equality, and the source's maximum-based setup requires a nonempty family. The exponent zero is included and a zero threshold imposes fullness on every nonnegative shift.",
+        "correspondence": {
+          "conclusion": "The least Dao threshold of the product is at most the sum of the least thresholds of the factors for each of the three fullness conditions.",
+          "correspondence": "A cotangent basis gives a two-coordinate polynomial representation of a basic open, which is nonempty over the infinite residue field. A finite enumeration identifies the indexed family with the family in the paper. Attached indices count each occurrence of an ideal, and IsLeast identifies its Dao number.",
+          "definitions": "The three constructors use the singleton colon of the shifted product with the maximal ideal, the singleton colon compared to the maximal-ideal colon of the shifted ideal, and the maximal-ideal colon of the shifted product, respectively. IsLeast selects the start of the eventual tail.",
+          "hypotheses": "The ring is commutative Noetherian regular local of dimension two, with infinite residue field. A nonempty finite index set selects ideals whose radicals equal the maximal ideal.",
+          "reviewer": "site-review-3YHPSDmoGeWnVCgwB5lTWq45FytzXLJ08N8YIuTgQVE",
+          "scope": "This target covers Question 2.3 and all three kinds under Proposition 2.1's hypotheses. Questions 3.3 and 4.16, the restated Miranda-Neto–Queiroz conjecture and Hanes' conjecture each have their own statements.",
+          "source_statement": "arXiv:2612.03737v1, Section 2.1, Question 2.3, printed and PDF page 4. The question invokes Proposition 2.1, and Definitions 1.1, 1.2 and 1.9 on pages 1 and 3 specify the invariants."
+        },
+        "dependencies": "The frozen target imports Mathlib for the ring classes, Krull dimension, ideals and their colons, cotangent coordinates, polynomial evaluation, least elements and finite operations. Proposition 2.1 and Definitions 1.1, 1.2 and 1.9 give the mathematical conventions.",
+        "domains": "R ranges over commutative regular local rings of Krull dimension two with infinite residue field. Ideals of R are assigned to finite indices. Shifts and thresholds are natural numbers and polynomial coefficients lie in the residue field.",
+        "evidence": {
+          "audit_sha256": "88e1e08fc9a5f96249f43fb87c802d2a121397b2e108be92b0904aa720f34335",
+          "owner_pull_request": 1,
+          "proposal_sha256": "77abe4158212326bdbcfaf5f052f13c0dbb8e3b2e054fb5cdbca2333a7e96724"
+        },
+        "nonvacuity": "The formal power series ring Q[[X,Y]] with factors equal to its maximal ideal satisfies all source assumptions. The powers of the maximal ideal give zero thresholds, and taking m together with (X²,Y²) gives the unequal-threshold family of Example 2.2.",
+        "preparer": "site-publication-64c1480969d846acf14a9d44859bbac7c5b82e4f",
+        "reviewer": "site-review-3YHPSDmoGeWnVCgwB5lTWq45FytzXLJ08N8YIuTgQVE",
+        "source_sha256": "25dca6b4d133cd6079c24ee758b25361d71f91e2cd2f3cb4858eb235ffc1b246",
+        "target_digest": "d868c0af2b8fc1f6c33fce32652c214915cb8cb12239cfadbf47354643c1c8a1"
+      },
       "source": {
         "authors": [
           "Cleto B. Miranda-Neto",
@@ -36,7 +60,7 @@
         "revision": "64c1480969d846acf14a9d44859bbac7c5b82e4f",
         "sha256": "25dca6b4d133cd6079c24ee758b25361d71f91e2cd2f3cb4858eb235ffc1b246"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d868c0af2b8fc1f6c33fce32652c214915cb8cb12239cfadbf47354643c1c8a1"
     }
   }
