@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-120519-D99A-DaoNumberSubadditivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For any ideal $I$ and each $r\\in\\{1,2,3\\}$, let $d^r_{\\mathfrak m}(I)$ be the least nonnegative integer $t$ such that every $I\\mathfrak m^n$ with $n\\ge t$ satisfies the corresponding fullness condition. For an ideal $L$, the conditions for $r=1,2,3$ are $(L\\mathfrak m):x=L$ for a general $x\\in\\mathfrak m$ ($\\mathfrak m$-full), $L:x=L:\\mathfrak m$ for a general $x\\in\\mathfrak m$ (full-$\\mathfrak m$), and $(L\\mathfrak m):\\mathfrak m=L$ (weakly $\\mathfrak m$-full), respectively. Here a condition holds for general $x$ when it holds for every lift of a class in some nonempty Zariski-open subset of $\\mathfrak m/\\mathfrak m^2$.\n\nIs the following bound valid for every family under the stated assumptions?\n$$d^r_{\\mathfrak m}\\!\\left(\\prod_{i=1}^{s} I_i\\right)\\leq\\sum_{i=1}^{s} d^r_{\\mathfrak m}(I_i),\\qquad r=1,2,3.$$",
+          "title": "Miranda-Neto–Queiroz–Trajano Question 2.3 on subadditivity of Dao numbers",
+          "value": "The sum captures the individual fullness thresholds of the factors. It improves the bound from Proposition 2.1 whenever the thresholds differ."
+        },
+        "zh": {
+          "statement": "对任意理想 $I$ 和 $r\\in\\{1,2,3\\}$，令 $d^r_{\\mathfrak m}(I)$ 为使每个 $n\\ge t$ 的 $I\\mathfrak m^n$ 都满足对应满性条件的最小非负整数 $t$。对理想 $L$，$r=1,2,3$ 对应的条件依次是对一般元 $x\\in\\mathfrak m$ 有 $(L\\mathfrak m):x=L$（$\\mathfrak m$-满），对一般元 $x\\in\\mathfrak m$ 有 $L:x=L:\\mathfrak m$（full-$\\mathfrak m$），以及 $(L\\mathfrak m):\\mathfrak m=L$（弱 $\\mathfrak m$-满）。这里，对一般元成立指存在 $\\mathfrak m/\\mathfrak m^2$ 的一个非空 Zariski 开子集，条件对其中每个类的所有提升成立。\n\n在所列假设下，下列不等式对每个理想族都成立吗？\n$$d^r_{\\mathfrak m}\\!\\left(\\prod_{i=1}^{s} I_i\\right)\\leq\\sum_{i=1}^{s} d^r_{\\mathfrak m}(I_i),\\qquad r=1,2,3.$$",
+          "title": "Dao 数的次可加性（Miranda-Neto、Queiroz 与 Trajano 问题 2.3）",
+          "value": "由各因子自己的满性阈值来控制乘积理想的阈值。当各因子的阈值不全相等时，求和上界严格改进命题 2.1 的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Cleto B. Miranda-Neto",
+          "Douglas S. Queiroz",
+          "Rafael H. Trajano"
+        ],
+        "locator": "arXiv:2612.03737v1, Section 2.1, Question 2.3, printed p. 4. The question inherits the hypotheses of Proposition 2.1 through its opening sentence.",
+        "path": "README.md",
+        "prior_credit": "Miranda-Neto, Queiroz, and Trajano ask for the sum bound and prove the maximum-based bound in Proposition 2.1. Their proof cites Dao for equality of the three numbers in dimension two and Swanson–Huneke for product closure. TrureTuring contributors give a Lean proof of the sum bound for all three numbers.",
+        "revision": "64c1480969d846acf14a9d44859bbac7c5b82e4f",
+        "sha256": "25dca6b4d133cd6079c24ee758b25361d71f91e2cd2f3cb4858eb235ffc1b246"
+      },
+      "state": "preparing",
+      "target_digest": "d868c0af2b8fc1f6c33fce32652c214915cb8cb12239cfadbf47354643c1c8a1"
+    }
+  }
 }
