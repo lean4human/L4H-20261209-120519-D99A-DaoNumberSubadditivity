@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(R,\\mathfrak m)$ be a commutative Noetherian regular local ring of Krull dimension two with infinite residue field $R/\\mathfrak m$.",
+      "id": "ring",
+      "lean_fragment": "∀ (R : Type*) [CommRing R] [IsRegularLocalRing R] [Infinite (ResidueField R)],\n    ∀ (hdim : ringKrullDim R = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s\\ge 1$ and let $I_1,\\ldots,I_s$ be $\\mathfrak m$-primary ideals of $R$, so $\\sqrt{I_i}=\\mathfrak m$ for each $i$.",
+      "id": "family",
+      "lean_fragment": "(ι : Type*) (s : Finset ι),\n      s.Nonempty → ∀ (I : ι → Ideal R),\n        (∀ i ∈ s, (I i).radical = maximalIdeal R)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here a condition holds for general $x$ when it holds for every lift of a class in some nonempty Zariski-open subset of $\\mathfrak m/\\mathfrak m^2$.",
+      "id": "general-element",
+      "lean_fragment": "∃ p : MvPolynomial (Fin 2) (ResidueField R), p ≠ 0 ∧\n    ∀ x : maximalIdeal R,\n      MvPolynomial.eval (daoCotangentCoordinates hdim ((maximalIdeal R).toCotangent x)) p ≠ 0 →\n        P (x : R)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(L\\mathfrak m):x=L$ for a general $x\\in\\mathfrak m$ ($\\mathfrak m$-full)",
+      "id": "m-full",
+      "lean_fragment": "| .mFull => daoForGeneral hdim fun x => (J * maximalIdeal R).colon ({x} : Set R) = J",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$L:x=L:\\mathfrak m$ for a general $x\\in\\mathfrak m$ (full-$\\mathfrak m$)",
+      "id": "full",
+      "lean_fragment": "| .full => daoForGeneral hdim fun x => J.colon ({x} : Set R) = J.colon (maximalIdeal R : Set R)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(L\\mathfrak m):\\mathfrak m=L$ (weakly $\\mathfrak m$-full)",
+      "id": "weakly-full",
+      "lean_fragment": "| .weaklyFull => (J * maximalIdeal R).colon (maximalIdeal R : Set R) = J",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any ideal $I$ and each $r\\in\\{1,2,3\\}$, let $d^r_{\\mathfrak m}(I)$ be the least nonnegative integer $t$ such that every $I\\mathfrak m^n$ with $n\\ge t$ satisfies the corresponding fullness condition.",
+      "id": "least-thresholds",
+      "lean_fragment": "{a | ∀ n ≥ a, daoFullness hdim kind (I * maximalIdeal R ^ n)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$d^r_{\\mathfrak m}\\!\\left(\\prod_{i=1}^{s} I_i\\right)\\leq\\sum_{i=1}^{s} d^r_{\\mathfrak m}(I_i),\\qquad r=1,2,3.$$",
+      "id": "subadditivity",
+      "lean_fragment": "∀ kind : DaoNumberKind,\n          ∃ (d : ℕ) (a : {i // i ∈ s} → ℕ),\n            IsLeast (daoThresholds hdim kind (∏ i ∈ s, I i)) d ∧\n            (∀ i : {i // i ∈ s}, IsLeast (daoThresholds hdim kind (I i)) (a i)) ∧\n            d ≤ ∑ i ∈ s.attach, a i",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-64c1480969d846acf14a9d44859bbac7c5b82e4f",
+  "reading": {
+    "en": {
+      "contribution": "The target states subadditivity of each of the three Dao numbers for all nonempty finite families of maximal-ideal-primary ideals in the two-dimensional regular local setting.",
+      "credit": "Cleto B. Miranda-Neto, Douglas S. Queiroz and Rafael H. Trajano pose Question 2.3 in arXiv:2612.03737v1. Their proof of Proposition 2.1 cites H. Dao for equality of the three numbers and Swanson and Huneke for product closure.",
+      "motivation": "Proposition 2.1 bounds the Dao number of a product by the family size times its largest factor threshold. The sum reflects each factor's own threshold and is strictly smaller when the thresholds differ.",
+      "statement": "For any ideal $I$ and each $r\\in\\{1,2,3\\}$, let $d^r_{\\mathfrak m}(I)$ be the least nonnegative integer $t$ such that every $I\\mathfrak m^n$ with $n\\ge t$ satisfies the corresponding fullness condition. For an ideal $L$, the conditions for $r=1,2,3$ are $(L\\mathfrak m):x=L$ for a general $x\\in\\mathfrak m$ ($\\mathfrak m$-full), $L:x=L:\\mathfrak m$ for a general $x\\in\\mathfrak m$ (full-$\\mathfrak m$), and $(L\\mathfrak m):\\mathfrak m=L$ (weakly $\\mathfrak m$-full), respectively. Here a condition holds for general $x$ when it holds for every lift of a class in some nonempty Zariski-open subset of $\\mathfrak m/\\mathfrak m^2$.\n\nIs the following bound valid for every family under the stated assumptions?\n$$d^r_{\\mathfrak m}\\!\\left(\\prod_{i=1}^{s} I_i\\right)\\leq\\sum_{i=1}^{s} d^r_{\\mathfrak m}(I_i),\\qquad r=1,2,3.$$",
+      "title": "Miranda-Neto–Queiroz–Trajano Question 2.3 on subadditivity of Dao numbers"
+    },
+    "zh": {
+      "contribution": "目标陈述二维正则局部环中极大理想准素理想的任意非空有限族对三种 Dao 数分别满足的次可加不等式。",
+      "credit": "Cleto B. Miranda-Neto、Douglas S. Queiroz 与 Rafael H. Trajano 在 arXiv:2612.03737v1 提出问题 2.3。命题 2.1 的证明引用 Dao 关于三种 Dao 数相等的结果与 Swanson 和 Huneke 关于乘积封闭性的结果。",
+      "motivation": "命题 2.1 用理想个数乘以最大的因子阈值来控制乘积阈值。求和上界计入各因子自己的阈值，当阈值不全相等时会严格改进原上界。",
+      "statement": "对任意理想 $I$ 和 $r\\in\\{1,2,3\\}$，令 $d^r_{\\mathfrak m}(I)$ 为使每个 $n\\ge t$ 的 $I\\mathfrak m^n$ 都满足对应满性条件的最小非负整数 $t$。对理想 $L$，$r=1,2,3$ 对应的条件依次是对一般元 $x\\in\\mathfrak m$ 有 $(L\\mathfrak m):x=L$（$\\mathfrak m$-满），对一般元 $x\\in\\mathfrak m$ 有 $L:x=L:\\mathfrak m$（full-$\\mathfrak m$），以及 $(L\\mathfrak m):\\mathfrak m=L$（弱 $\\mathfrak m$-满）。这里，对一般元成立指存在 $\\mathfrak m/\\mathfrak m^2$ 的一个非空 Zariski 开子集，条件对其中每个类的所有提升成立。\n\n在所列假设下，下列不等式对每个理想族都成立吗？\n$$d^r_{\\mathfrak m}\\!\\left(\\prod_{i=1}^{s} I_i\\right)\\leq\\sum_{i=1}^{s} d^r_{\\mathfrak m}(I_i),\\qquad r=1,2,3.$$",
+      "title": "Dao 数的次可加性（Miranda-Neto、Queiroz 与 Trajano 问题 2.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-120519-D99A-DaoNumberSubadditivity",
+  "review_scope": {
+    "boundary_cases": "The one-factor family gives equality, and the source's maximum-based setup requires a nonempty family. The exponent zero is included and a zero threshold imposes fullness on every nonnegative shift.",
+    "correspondence": {
+      "conclusion": "The least Dao threshold of the product is at most the sum of the least thresholds of the factors for each of the three fullness conditions.",
+      "correspondence": "A cotangent basis gives a two-coordinate polynomial representation of a basic open, which is nonempty over the infinite residue field. A finite enumeration identifies the indexed family with the family in the paper. Attached indices count each occurrence of an ideal, and IsLeast identifies its Dao number.",
+      "definitions": "The three constructors use the singleton colon of the shifted product with the maximal ideal, the singleton colon compared to the maximal-ideal colon of the shifted ideal, and the maximal-ideal colon of the shifted product, respectively. IsLeast selects the start of the eventual tail.",
+      "hypotheses": "The ring is commutative Noetherian regular local of dimension two, with infinite residue field. A nonempty finite index set selects ideals whose radicals equal the maximal ideal.",
+      "reviewer": "site-review-3YHPSDmoGeWnVCgwB5lTWq45FytzXLJ08N8YIuTgQVE",
+      "scope": "This target covers Question 2.3 and all three kinds under Proposition 2.1's hypotheses. Questions 3.3 and 4.16, the restated Miranda-Neto–Queiroz conjecture and Hanes' conjecture each have their own statements.",
+      "source_statement": "arXiv:2612.03737v1, Section 2.1, Question 2.3, printed and PDF page 4. The question invokes Proposition 2.1, and Definitions 1.1, 1.2 and 1.9 on pages 1 and 3 specify the invariants."
+    },
+    "dependencies": "The frozen target imports Mathlib for the ring classes, Krull dimension, ideals and their colons, cotangent coordinates, polynomial evaluation, least elements and finite operations. Proposition 2.1 and Definitions 1.1, 1.2 and 1.9 give the mathematical conventions.",
+    "domains": "R ranges over commutative regular local rings of Krull dimension two with infinite residue field. Ideals of R are assigned to finite indices. Shifts and thresholds are natural numbers and polynomial coefficients lie in the residue field.",
+    "nonvacuity": "The formal power series ring Q[[X,Y]] with factors equal to its maximal ideal satisfies all source assumptions. The powers of the maximal ideal give zero thresholds, and taking m together with (X²,Y²) gives the unequal-threshold family of Example 2.2.",
+    "preparer": "site-publication-64c1480969d846acf14a9d44859bbac7c5b82e4f",
+    "reviewer": "site-review-3YHPSDmoGeWnVCgwB5lTWq45FytzXLJ08N8YIuTgQVE",
+    "source_sha256": "25dca6b4d133cd6079c24ee758b25361d71f91e2cd2f3cb4858eb235ffc1b246",
+    "target_digest": "d868c0af2b8fc1f6c33fce32652c214915cb8cb12239cfadbf47354643c1c8a1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cleto B. Miranda-Neto",
+      "Douglas S. Queiroz",
+      "Rafael H. Trajano"
+    ],
+    "locator": "arXiv:2612.03737v1, Section 2.1, Question 2.3, printed p. 4. The question inherits the hypotheses of Proposition 2.1 through its opening sentence.",
+    "path": "README.md",
+    "prior_credit": "Miranda-Neto, Queiroz, and Trajano ask for the sum bound and prove the maximum-based bound in Proposition 2.1. Their proof cites Dao for equality of the three numbers in dimension two and Swanson–Huneke for product closure. TrureTuring contributors give a Lean proof of the sum bound for all three numbers.",
+    "revision": "64c1480969d846acf14a9d44859bbac7c5b82e4f",
+    "sha256": "25dca6b4d133cd6079c24ee758b25361d71f91e2cd2f3cb4858eb235ffc1b246"
+  },
+  "source_digest": "25dca6b4d133cd6079c24ee758b25361d71f91e2cd2f3cb4858eb235ffc1b246",
+  "sources": {
+    "README.md": {
+      "sha256": "25dca6b4d133cd6079c24ee758b25361d71f91e2cd2f3cb4858eb235ffc1b246"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen IsLocalRing\nopen scoped BigOperators\n\ninductive DaoNumberKind\n  | mFull\n  | full\n  | weaklyFull\n\nprivate theorem daoCotangentFinrank {R : Type*} [CommRing R] [IsRegularLocalRing R]\n    (hdim : ringKrullDim R = 2) :\n    Module.finrank (ResidueField R) (CotangentSpace R) = 2 := by\n  have h := (IsRegularLocalRing.iff_finrank_cotangentSpace R).mp ‹IsRegularLocalRing R›\n  rw [hdim] at h\n  exact_mod_cast h\n\nnoncomputable def daoCotangentCoordinates {R : Type*} [CommRing R] [IsRegularLocalRing R]\n    (hdim : ringKrullDim R = 2) :\n    CotangentSpace R ≃ₗ[ResidueField R] (Fin 2 → ResidueField R) :=\n  (Module.finBasisOfFinrankEq _ _ (daoCotangentFinrank hdim)).equivFun\n\n/-- The property holds for every lift of a class in some nonempty basic Zariski open. -/\ndef daoForGeneral {R : Type*} [CommRing R] [IsRegularLocalRing R]\n    (hdim : ringKrullDim R = 2) (P : R → Prop) : Prop :=\n  ∃ p : MvPolynomial (Fin 2) (ResidueField R), p ≠ 0 ∧\n    ∀ x : maximalIdeal R,\n      MvPolynomial.eval (daoCotangentCoordinates hdim ((maximalIdeal R).toCotangent x)) p ≠ 0 →\n        P (x : R)\n\ndef daoFullness {R : Type*} [CommRing R] [IsRegularLocalRing R]\n    (hdim : ringKrullDim R = 2) (kind : DaoNumberKind) (J : Ideal R) : Prop :=\n  match kind with\n  | .mFull => daoForGeneral hdim fun x => (J * maximalIdeal R).colon ({x} : Set R) = J\n  | .full => daoForGeneral hdim fun x => J.colon ({x} : Set R) = J.colon (maximalIdeal R : Set R)\n  | .weaklyFull => (J * maximalIdeal R).colon (maximalIdeal R : Set R) = J\n\ndef daoThresholds {R : Type*} [CommRing R] [IsRegularLocalRing R]\n    (hdim : ringKrullDim R = 2) (kind : DaoNumberKind) (I : Ideal R) : Set ℕ :=\n  {a | ∀ n ≥ a, daoFullness hdim kind (I * maximalIdeal R ^ n)}\n\n/-- Miranda-Neto, Queiroz and Trajano, arXiv:2612.03737v1, Question 2.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type*) [CommRing R] [IsRegularLocalRing R] [Infinite (ResidueField R)],\n    ∀ (hdim : ringKrullDim R = 2) (ι : Type*) (s : Finset ι),\n      s.Nonempty → ∀ (I : ι → Ideal R),\n        (∀ i ∈ s, (I i).radical = maximalIdeal R) →\n        ∀ kind : DaoNumberKind,\n          ∃ (d : ℕ) (a : {i // i ∈ s} → ℕ),\n            IsLeast (daoThresholds hdim kind (∏ i ∈ s, I i)) d ∧\n            (∀ i : {i // i ∈ s}, IsLeast (daoThresholds hdim kind (I i)) (a i)) ∧\n            d ≤ ∑ i ∈ s.attach, a i\n",
+    "state": "preparing",
+    "target_digest": "d868c0af2b8fc1f6c33fce32652c214915cb8cb12239cfadbf47354643c1c8a1"
+  },
+  "target_id": "proposition"
+}

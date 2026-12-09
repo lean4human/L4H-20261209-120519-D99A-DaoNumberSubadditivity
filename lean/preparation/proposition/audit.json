@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimension equality fixes two exactly. Regular local rings of dimension one or three belong to different settings of the paper.",
+      "clause": "ring",
+      "conclusion": "The product inequality is asserted in precisely this class of rings, with no completeness, characteristic or field-of-coefficients hypothesis.",
+      "definitions": "IsRegularLocalRing supplies locality and Noetherianity. ResidueField R is the field of the local ring modulo its maximal ideal.",
+      "dependencies": "Mathlib supplies CommRing, IsRegularLocalRing, ringKrullDim and ResidueField for the fixed target.",
+      "hypotheses": "Proposition 2.1 gives dimension two, regularity and an infinite residue field. The paper's opening convention supplies commutativity, unity and Noetherianity.",
+      "nonvacuity": "The localization of Q[X,Y] at (X,Y) is a two-dimensional regular local ring with residue field Q.",
+      "quantifiers": "The proposition quantifies over every ring with the displayed instances, then takes an equality identifying its Krull dimension with two.",
+      "scope_and_credit": "Question 2.3 inherits this setting from the authors' Proposition 2.1 on printed page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximum in Proposition 2.1 presupposes a nonempty family. For one index the product and the sum each involve just that factor.",
+      "clause": "family",
+      "conclusion": "All factors in the finite product obey the primary condition, and the radical of their nonempty product is the same maximal ideal by radical of a product.",
+      "definitions": "A finite set can be enumerated from one through its cardinality. An indexed function can assign the same ideal to several distinct indices.",
+      "dependencies": "Mathlib's Finset carries finite membership, Ideal.radical expresses the radical condition, and commutative ideal multiplication permits reindexing.",
+      "hypotheses": "In a local ring an ideal with maximal radical is primary because the quotient has a single prime, its maximal ideal, and every nonunit is nilpotent.",
+      "nonvacuity": "Taking two distinct indices and assigning the maximal ideal to both satisfies the family hypotheses and demonstrates that repetition is permitted.",
+      "quantifiers": "Every nonempty finite set of indices and every assignment of ideals on it is included. The radical condition is imposed for each selected index.",
+      "scope_and_credit": "The family in Question 2.3 is the one from Proposition 2.1, whose factors are maximal-ideal-primary ideals of the given ring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant polynomial one is allowed and tests every lift of every class. An invertible linear change of coordinates carries basic opens to basic opens.",
+      "clause": "general-element",
+      "conclusion": "Property P holds on the full inverse image of a nonempty Zariski open. Conversely, a nonempty open contains a nonempty basic open, which gives the required polynomial.",
+      "definitions": "The cotangent space is the maximal ideal modulo its square. A basis identifies it with the two-coordinate residue-field space, where the nonvanishing loci form a basis for the Zariski topology.",
+      "dependencies": "Mathlib supplies CotangentSpace, the residue-field linear coordinates and MvPolynomial.eval. The infinite-field polynomial identity principle gives nonemptiness.",
+      "hypotheses": "Regularity and dimension two give cotangent dimension two. Over the infinite residue field every nonzero polynomial in the two coordinates has a point of nonvanishing.",
+      "nonvacuity": "The residue class with coordinates (1,0) is in the nonvanishing locus of the first coordinate and has a lift by surjectivity of the cotangent quotient.",
+      "quantifiers": "The predicate chooses one polynomial for a given fullness test and then checks every lift of every cotangent class where that polynomial evaluates nonzero.",
+      "scope_and_credit": "Definition 1.1 uses the space J modulo the product of the maximal ideal with J. Specializing J to the maximal ideal gives the cotangent space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The colon contains J for every x in the maximal ideal. The equality tests the reverse inclusion, and applies at n=0 with J equal to the unshifted ideal.",
+      "clause": "m-full",
+      "conclusion": "The colon equality is injectivity of multiplication by x from R/J to R/(Jm). On the socle of R/J, this map lands in the socle of R/(Jm) and depends linearly on x modulo m². Full rank is open, so a successful x gives a nonempty open of successful classes and all their lifts.",
+      "definitions": "The colon by a singleton consists of the elements whose product with its sole element lies in the ideal. The ideal to which this is applied is J times the maximal ideal.",
+      "dependencies": "Ideal multiplication, colon by a singleton and the general-element predicate provide the three operations appearing in the first fullness test.",
+      "hypotheses": "Each in-scope shifted ideal J has maximal radical, as does J times the maximal ideal, so R/J has finite length and a nonzero kernel in it meets the socle.",
+      "nonvacuity": "In Q[X,Y] localized at (X,Y), the colon of m² by any element with a nonzero linear part is m, as can be checked modulo m².",
+      "quantifiers": "For every shifted ideal and every lift in the selected open, the first constructor asserts the colon equality in Definition 1.2(a).",
+      "scope_and_credit": "Definition 1.2(a), page 1, supplies the first fullness condition. Definition 1.9 assigns it the index r=1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When J=m, both colons are the entire ring for every x in m. This agrees with use of the constant polynomial to select the whole cotangent space.",
+      "clause": "full",
+      "conclusion": "The required equality says that map is injective. On its source socle, m² times any lift lies in J, so injectivity is detected by a rank condition on the cotangent class of x.",
+      "definitions": "The left colon tests multiplication by a single element. The right colon tests multiplication by every element of the maximal ideal.",
+      "dependencies": "The two applications of Mathlib's colon have the same left ideal and separate singleton and maximal-ideal sets as their right arguments.",
+      "hypotheses": "An x in the maximal ideal makes multiplication well defined from R/(J:m) to R/J. The shifted ideal has maximal radical, so the source has finite length.",
+      "nonvacuity": "For the shifted ideals m^(n+1) in Q[X,Y] localized at (X,Y), any x with nonzero linear part gives both colons equal to m^n.",
+      "quantifiers": "For every shifted ideal and every lift from its selected open, the second constructor gives an equality of two colons of the same ideal.",
+      "scope_and_credit": "Definition 1.2(b), page 1, supplies this condition as I:J=I:x. Symmetry of equality gives the target's order, and Definition 1.9 assigns r=2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking n equal to zero uses the identical colon test on the original ideal. There is no choice of a parameter in the third condition.",
+      "clause": "weakly-full",
+      "conclusion": "The equality says that an element carrying the entire maximal ideal into J times it belongs to J. The reverse inclusion follows from ideal multiplication.",
+      "definitions": "The colon consists of the elements whose products with every member of the maximal ideal lie in J times the maximal ideal.",
+      "dependencies": "The target uses ideal multiplication and Mathlib's colon by the set of all elements of the maximal ideal.",
+      "hypotheses": "J denotes the particular shifted ideal in the local ring and the colon uses its maximal ideal as the fixed shift ideal.",
+      "nonvacuity": "For powers m^(n+1) in the localization of Q[X,Y] at (X,Y), order in the variables gives (m^(n+2)):m=m^(n+1).",
+      "quantifiers": "The third constructor applies to each shifted ideal and quantifies over the maximal ideal through its ideal colon.",
+      "scope_and_credit": "Definition 1.2(c), page 1, defines weak fullness and Definition 1.9, page 3, gives its threshold the index r=3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A threshold of zero requires the fullness test on the original ideal and every later shift. The test includes the first exponent a itself.",
+      "clause": "least-thresholds",
+      "conclusion": "IsLeast (daoThresholds hdim kind ...) fixes the Dao number of the product and each factor uniquely. Corollary 1.8 and the implications in Section 1 give eventuality in this setting.",
+      "definitions": "The threshold set consists of starts of tails of shifts. In the conclusion IsLeast requires both membership in this set and the lower-bound condition against every member.",
+      "dependencies": "Mathlib's natural-number powers supply the shifts. IsLeast combines attainment with minimality and permits applying the bound to the actual Dao values.",
+      "hypotheses": "Definition 1.9 uses a shifting ideal containing a regular element. In a two-dimensional regular local ring, the maximal ideal contains a nonzero parameter and the ring is a domain.",
+      "nonvacuity": "The paper gives d³_m(m)=0 in the setting of Example 2.2 and cites equality of all three numbers in dimension two in the proof of Proposition 2.1.",
+      "quantifiers": "A kind is chosen once for a product and its factors. For each threshold candidate a, every natural shift n with n≥a must pass the chosen fullness test.",
+      "scope_and_credit": "Definition 1.9, p. 3, supplies the least exponents. The target uses those exponents on the family and its product from Question 2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton gives equality because its product and sole summand use the same ideal. Zero-valued factors still occur in the product and contribute zero to the sum.",
+      "clause": "subadditivity",
+      "conclusion": "The left side is the product's Dao number and the right side is the sum of the factor Dao numbers. The comparison is non-strict, with the product on the smaller side.",
+      "definitions": "The value d is the least threshold of the finite ideal product, and a gives one least threshold per selected index. Finset.attach retains every index together with its membership proof.",
+      "dependencies": "The assertion uses finite ideal products, finite sums of natural numbers and the explicitly defined fullness thresholds. Its target imports Mathlib.",
+      "hypotheses": "All factors and the product have maximal radical. The ring and field assumptions apply to the same ring for all terms of the inequality.",
+      "nonvacuity": "The paper's Example 2.2 includes a two-factor family with unequal thresholds, demonstrating a case in which the sum differs from the previous size-times-maximum expression.",
+      "quantifiers": "The inequality is asserted for every family meeting Proposition 2.1 and for each of the three kinds, with a single chosen kind shared by the product and every summand.",
+      "scope_and_credit": "Miranda-Neto, Queiroz and Trajano pose the sum bound in Question 2.3. Proposition 2.1 proves the size-times-maximum bound and provides ingredients for the sum proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "77abe4158212326bdbcfaf5f052f13c0dbb8e3b2e054fb5cdbca2333a7e96724",
+  "repository": "lean4human/L4H-20261209-120519-D99A-DaoNumberSubadditivity",
+  "reviewer_operation": "site-review-3YHPSDmoGeWnVCgwB5lTWq45FytzXLJ08N8YIuTgQVE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 2.3 asks for the displayed sum bound in the setting of Proposition 2.1. The frozen proposition ranges over every commutative two-dimensional regular local ring with infinite residue field and every nonempty finite indexed family of maximal-ideal-primary ideals. It expresses the three conditions of Definitions 1.1 and 1.2 through their exact colons and selects the least attained thresholds of Definition 1.9 for the product and all factors. The same kind occurs on both sides, one summand is counted per index, and the comparison puts the product threshold below or equal to the sum. The authors of the preprint pose the question on page 4 and give the maximum-based inequality there as Proposition 2.1.",
+  "source_digest": "25dca6b4d133cd6079c24ee758b25361d71f91e2cd2f3cb4858eb235ffc1b246",
+  "target_id": "proposition"
+}
